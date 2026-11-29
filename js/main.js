@@ -306,6 +306,22 @@ map.on('click', function() {
 // ==========================================
 // 8. LOGIKA PENCARIAN & FITUR UI (GLOBAL WINDOW)
 // ==========================================
+
+// Fungsi Toggle Tampilan Kotak Pencarian Saat Tombol Ikon 🔍 Diklik
+window.toggleSearch = function() {
+    const searchBox = document.getElementById('searchBox');
+    const searchInput = document.getElementById('searchInput');
+
+    if (!searchBox) return;
+
+    if (searchBox.style.display === 'none' || searchBox.style.display === '') {
+        searchBox.style.display = 'block';
+        if (searchInput) searchInput.focus();
+    } else {
+        searchBox.style.display = 'none';
+    }
+};
+
 window.pilihWilayah = function() {
     const inputElem = document.getElementById('searchInput');
     const resultsDiv = document.getElementById('searchResults');
@@ -359,6 +375,12 @@ window.pilihWilayah = function() {
 
             inputElem.value = item.label;
             resultsDiv.style.display = 'none';
+
+            // Otomatis sembunyikan kotak pencarian di HP setelah lokasi dipilih
+            if (window.innerWidth <= 768) {
+                const searchBox = document.getElementById('searchBox');
+                if (searchBox) searchBox.style.display = 'none';
+            }
         };
 
         resultsDiv.appendChild(div);
@@ -367,12 +389,17 @@ window.pilihWilayah = function() {
     resultsDiv.style.display = 'block';
 };
 
-// Event listener penutup dropdown pencarian saat mengklik area peta
+// Event listener penutup pencarian saat mengklik area di luar tombol & kotak pencarian
 document.addEventListener('click', function(e) {
-    const searchBox = document.querySelector('.search-box');
+    const searchContainer = document.querySelector('.search-container');
     const resultsDiv = document.getElementById('searchResults');
-    if (searchBox && resultsDiv && !searchBox.contains(e.target)) {
-        resultsDiv.style.display = 'none';
+    const searchBox = document.getElementById('searchBox');
+
+    if (searchContainer && !searchContainer.contains(e.target)) {
+        if (resultsDiv) resultsDiv.style.display = 'none';
+        if (window.innerWidth <= 768 && searchBox) {
+            searchBox.style.display = 'none';
+        }
     }
 });
 
