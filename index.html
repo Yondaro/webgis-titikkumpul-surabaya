@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>WebGIS Informasi Bahaya Banjir Kota Surabaya</title>
     
-    <!-- Favicon Logo BPBD (Menghilangkan Error 404 favicon.ico) -->
+    <!-- Favicon Logo BPBD -->
     <link rel="icon" type="image/png" href="images/Logo_BPBD.png">
 
     <!-- 1. Leaflet CSS -->
@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
     
-    <!-- 3. CSS Utama -->
+    <!-- 3. CSS Utama (Gunakan versi ?v=2.0 agar browser HP memperbarui cache) -->
     <link rel="stylesheet" href="css/style.css?v=2.0" />
 </head>
 <body>
@@ -23,7 +23,7 @@
     <!-- Header WebGIS -->
     <header class="webgis-header">
         <div class="header-logos">
-            <img src="images/Logo_Surabaya.png" alt="Logo BPBD" class="logo">
+            <img src="images/Logo_Surabaya.png" alt="Logo Surabaya" class="logo">
             <img src="images/Logo_BPBD.png" alt="Logo BPBD" class="logo">
             <img src="images/Logo_UNESA.png" alt="Logo UNESA" class="logo">
         </div>
@@ -33,10 +33,15 @@
         </div>
     </header>
 
-    <!-- Kotak Pencarian Wilayah Melayang -->
-    <div class="search-box">
-        <input type="text" id="searchInput" placeholder="⏳ Memuat data wilayah..." oninput="pilihWilayah()" autocomplete="off" disabled>
-        <div id="searchResults" class="search-results"></div>
+    <!-- Tombol Ikon Search & Kotak Pencarian Melayang -->
+    <div class="search-container">
+        <button id="btnSearchToggle" onclick="toggleSearch()" class="btn-search-toggle" title="Cari Wilayah">
+            🔍
+        </button>
+        <div id="searchBox" class="search-box" style="display: none;">
+            <input type="text" id="searchInput" placeholder="⏳ Memuat data wilayah..." oninput="pilihWilayah()" autocomplete="off" disabled>
+            <div id="searchResults" class="search-results"></div>
+        </div>
     </div>
 
     <!-- Tombol Melayang & Panel Panduan Penggunaan -->
