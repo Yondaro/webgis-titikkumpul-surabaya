@@ -219,7 +219,7 @@ html, body {
    ========================================== */
 @media (max-width: 768px) {
     
-    /* 1. Header Tetap Tampil di Paling Atas Layar HP */
+    /* 1. Header Tetap Ditampilkan di Paling Atas Layar Mobile */
     .webgis-header {
         display: flex !important;
         height: 55px !important;
@@ -247,7 +247,7 @@ html, body {
         height: calc(100vh - 55px) !important;
     }
 
-    /* 3. Kotak Pencarian Melayang Tepat di Bawah Header (55px header + 10px = 65px) */
+    /* 3. Kotak Pencarian Berada di Bawah Header (55px header + 10px margin) */
     .search-box {
         top: 65px !important;
         left: 50% !important;
@@ -264,9 +264,9 @@ html, body {
         box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
     }
 
-    /* 4. Geser Tombol Zoom (+) (-) dan Layer Control di Bawah Kotak Pencarian */
+    /* 4. Tombol Zoom (+) (-) & Tombol Layer Berada di Bawah Search Bar */
     .leaflet-top.leaflet-left {
-        top: 55px !important;
+        top: 55px !important; /* Posisi dihitung dari atas kontainer #map */
         left: 10px !important;
     }
 
@@ -275,7 +275,7 @@ html, body {
         right: 10px !important;
     }
 
-    /* 5. Panel Layer Control saat Dibuka di HP */
+    /* 5. Ukuran Panel Layer Control Saat Ditingkatkan di HP */
     .leaflet-control-layers-expanded {
         padding: 8px 12px !important;
         width: 200px !important;
