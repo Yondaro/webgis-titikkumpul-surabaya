@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGIS Informasi Bahaya Banjir Kota Surabaya</title>
+    
+    <!-- Favicon Logo BPBD (Menghilangkan Error 404 favicon.ico) -->
+    <link rel="icon" type="image/png" href="images/Logo_BPBD.png">
+
+    <!-- 1. Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- 2. Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    
+    <!-- 3. CSS Utama -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- Header WebGIS -->
+    <header class="webgis-header">
+        <div class="header-logos">
+            <img src="images/Logo_UNESA.png" alt="Logo UNESA" class="logo">
+            <img src="images/Logo_BPBD.png" alt="Logo BPBD" class="logo">
+        </div>
+        <div class="header-title">
+            <h1>WebGIS Bahaya Banjir & Titik Berkumpul Masyarakat</h1>
+            <p>Wilayah Studi: Surabaya</p>
+        </div>
+    </header>
+
+    <!-- Kotak Pencarian Wilayah Melayang -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="⏳ Memuat data wilayah..." oninput="pilihWilayah()" autocomplete="off" disabled>
+        <div id="searchResults" class="search-results"></div>
+    </div>
+
+    <!-- Tombol Melayang & Panel Panduan Penggunaan -->
+    <button id="btnTogglePanduan" onclick="togglePanduan()" class="btn-floating-info">
+        ℹ️ Panduan
+    </button>
+
+    <div id="panduanBox" class="panduan-card" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h4 style="margin:0;">Panduan Penggunaan</h4>
+            <span onclick="togglePanduan()" style="cursor:pointer; font-weight:bold;">✖</span>
+        </div>
+        <hr style="margin: 5px 0;">
+        <ul style="margin: 0; padding-left: 15px; font-size: 11px;">
+            <li>Gunakan pencarian untuk cari kelurahan/kecamatan.</li>
+            <li>Klik wilayah untuk melihat detail informasi.</li>
+            <li>Gunakan menu kanan atas untuk aktifkan layer banjir.</li>
+        </ul>
+    </div>
+
+    <!-- Wadah Peta Utama -->
+    <div id="map"></div>
+
+    <!-- 1. Leaflet JS Utama -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <!-- 2. Leaflet MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    
+    <!-- 3. Script Utama -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>
