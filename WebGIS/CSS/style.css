@@ -1,0 +1,355 @@
+/* Import Font Modern dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Mencegah scrollbar ganda pada browser */
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f9;
+}
+
+/* ==========================================
+   1. HEADER WEBGIS
+   ========================================== */
+.webgis-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    height: 70px;
+    background-color: #2c3e50; 
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1000; 
+}
+
+.header-logos {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.logo {
+    height: 45px;
+    object-fit: contain;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.header-title p {
+    margin: 3px 0 0 0;
+    font-size: 0.8rem;
+    color: #bdc3c7;
+}
+
+/* ==========================================
+   2. CONTAINER PETA (LEAFLET MAP)
+   ========================================== */
+#map {
+    width: 100%;
+    height: calc(100vh - 70px); /* Memenuhi sisa layar di bawah header */
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================
+   3. KOTAK PENCARIAN (SEARCH BAR)
+   ========================================== */
+.search-box {
+    position: absolute;
+    top: 85px; /* Berada tepat di bawah header pada tampilan desktop */
+    left: 15px;
+    z-index: 2000; /* Z-index tinggi agar melayang di atas peta & kontrol layer */
+    width: 300px;
+    max-width: 80vw;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    outline: none;
+    background: white;
+    transition: all 0.2s ease;
+}
+
+.search-box input:focus {
+    border-color: #3498db;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+}
+
+.search-box input:disabled {
+    background-color: #f8f9fa;
+    color: #7f8c8d;
+    cursor: not-allowed;
+}
+
+.search-results {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    max-height: 220px;
+    overflow-y: auto;
+    margin-top: 6px;
+    display: none;
+    position: relative;
+    z-index: 2001;
+}
+
+.search-item {
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #333;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+}
+
+.search-item:last-child {
+    border-bottom: none;
+}
+
+.search-item:hover {
+    background: #eef7fc;
+    color: #2980b9;
+    font-weight: 600;
+}
+
+/* ==========================================
+   4. PANEL PANDUAN PENGGUNAAN (FLOATING)
+   ========================================== */
+.btn-floating-info {
+    position: absolute;
+    bottom: 25px;
+    left: 15px;
+    z-index: 1000;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-floating-info:hover {
+    background: #34495e;
+    transform: translateY(-2px);
+}
+
+.panduan-card {
+    position: absolute;
+    bottom: 70px;
+    left: 15px;
+    z-index: 1001;
+    background: white;
+    padding: 14px 16px;
+    border-radius: 10px;
+    width: 270px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    font-size: 12px;
+    color: #2c3e50;
+}
+
+.panduan-card h4 {
+    color: #2c3e50;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.panduan-card ul {
+    line-height: 1.6;
+    color: #444;
+}
+
+/* ==========================================
+   5. LEGENDA PETA & KONTROL LEAFLET CUSTOM
+   ========================================== */
+.info.legend {
+    background: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.info.legend h4 {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* Geser posisi tombol zoom Leaflet agar tidak tertutup Search Bar */
+.leaflet-top.leaflet-left {
+    top: 65px !important;
+}
+
+/* Legenda di dalam Layer Control tersembunyi secara bawaan di Desktop */
+.legend-inside-layercontrol {
+    display: none;
+}
+
+/* ==========================================
+   6. RESPONSIVE DESIGN (KHUSUS LAYAR HP)
+   ========================================== */
+@media (max-width: 768px) {
+    
+    /* Header Dikecilkan */
+    .webgis-header {
+        height: 55px;
+        padding: 6px 12px;
+        gap: 10px;
+    }
+    
+    .logo {
+        height: 34px;
+    }
+
+    .header-title h1 {
+        font-size: 11px;
+    }
+
+    .header-title p {
+        display: none; /* Sembunyikan sub-judul di HP agar tidak penuh */
+    }
+
+    /* Peta Mengisi Sisa Tinggi Header Mobile */
+    #map {
+        height: calc(100vh - 55px);
+    }
+
+    /* Search Box Memanjang & Berada di Tengah Atas Peta */
+    .search-box {
+        top: 65px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 92%;
+        max-width: 92vw;
+        z-index: 2000;
+    }
+
+    .search-box input {
+        padding: 8px 12px;
+        font-size: 12px;
+        height: 38px;
+    }
+
+    /* Geser Zoom Control & Control Layers di Layar HP */
+    .leaflet-top.leaflet-left {
+        top: 55px !important;
+    }
+
+    .leaflet-top.leaflet-right {
+        top: 65px !important;
+        right: 10px !important;
+    }
+
+    /* Panel Layer Control Dibuat Ringkas & Dibatasi Tingginya agar Peta Tidak Tertutup */
+    .leaflet-control-layers-expanded {
+        padding: 8px 12px !important;
+        width: 210px !important;
+        max-width: 70vw !important;
+        max-height: 40vh !important; /* Maksimal 40% dari tinggi layar HP */
+        overflow-y: auto !important;   /* Scrollbar halus jika opsi panjang */
+        border-radius: 10px !important;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25) !important;
+        font-size: 11px !important;
+    }
+
+    /* Merapikan Jarak Checkbox & Radio Button */
+    .leaflet-control-layers-overlays label,
+    .leaflet-control-layers-base label {
+        margin-bottom: 3px !important;
+        font-size: 11px !important;
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+
+    .leaflet-control-layers-separator {
+        margin: 5px 0 !important;
+    }
+
+    /* Sembunyikan Legenda Melayang Luar di HP agar Tidak Menutupi Peta */
+    .info.legend {
+        display: none !important;
+    }
+
+    /* Tampilkan Legenda Horizontal di Dalam Panel Layer Control (Mode HP) */
+    .legend-inside-layercontrol {
+        display: block !important;
+        margin-top: 6px !important;
+        padding-top: 6px !important;
+        border-top: 1px solid #e0e0e0 !important;
+    }
+
+    .legend-inside-layercontrol h4 {
+        font-size: 11px !important;
+        margin: 0 0 5px 0 !important;
+    }
+
+    .legend-items-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        margin-bottom: 4px;
+    }
+
+    .legend-item-inline {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 10px;
+    }
+
+    /* Tombol & Card Panduan */
+    .btn-floating-info {
+        bottom: 15px;
+        left: 10px;
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .panduan-card {
+        bottom: 55px;
+        left: 10px;
+        width: 85vw;
+        max-width: 280px;
+    }
+
+    /* Pop-up Leaflet di Layar HP */
+    .leaflet-popup-content-wrapper {
+        max-width: 250px !important;
+        padding: 2px !important;
+    }
+
+    .leaflet-popup-content {
+        margin: 8px 10px !important;
+        font-size: 11px !important;
+    }
+}
